@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data:; connect-src https://joddqvxnqeibnplogbwb.supabase.co; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#ff8fc4">
+<title>비서 단톡</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{color-scheme:light;--pink:#ff5fa8;--lemon:#ffe352;--mint:#7be0c0;--sky:#a9dcff;--ink:#2f1b52;--paper:#fff3f8}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--paper);color:var(--ink);font:16px/1.5 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow:hidden}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+[hidden]{display:none!important}
+.jua{font-family:Jua,Pretendard,"Malgun Gothic",sans-serif;font-weight:400}
+.view{height:100dvh;max-width:720px;margin:auto;display:flex;flex-direction:column}
+.gingham{background-color:#fff;background-image:linear-gradient(90deg,#ff5fa866 50%,#0000 50%),linear-gradient(#ff5fa866 50%,#0000 50%);background-size:32px 32px}
+.sticker svg{display:block;width:100%;filter:drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(0 2px 1px #2f1b5266)}
+
+/* 입장 화면 */
+#gate{align-items:center;justify-content:center;padding:24px}
+#gate form{background:#fff;border:3px solid var(--ink);border-radius:28px;padding:76px 22px 22px;width:100%;max-width:360px;position:relative;text-align:center}
+.trio{position:absolute;left:0;right:0;top:-58px;display:flex;justify-content:center;gap:2px}
+.trio span{width:104px}
+.trio span:nth-child(2){margin-top:-14px}
+#gate h1{font-size:34px;line-height:1.1;margin:0 0 6px}
+#gate p{margin:0 0 16px;font-size:15px}
+#gate input{width:100%;border:3px solid var(--ink);border-radius:16px;padding:12px 14px;font-size:16px;background:var(--paper)}
+#gate button{width:100%;margin-top:12px;min-height:52px;border:3px solid var(--ink);border-radius:16px;background:var(--lemon);font-size:20px}
+#gate button:active,#send:active{transform:translateY(2px)}
+#gateMsg{min-height:22px;margin:10px 0 0!important;font-size:14px;font-weight:600;color:#c2185b}
+
+/* 무대: 누구에게 말할지 고르는 곳 */
+.stage{padding:calc(8px + env(safe-area-inset-top)) 12px 10px;border-bottom:3px solid var(--ink);position:relative}
+.top{display:flex;align-items:center;justify-content:space-between}
+.top h1{margin:0;font-size:22px;line-height:1;background:var(--pink);color:#fff;-webkit-text-stroke:5px var(--ink);paint-order:stroke fill;background:none;padding:4px 2px}
+#menuBtn{width:44px;height:44px;display:grid;place-items:center}
+#menuBtn i{width:34px;height:34px;border-radius:50%;background:#fff;border:3px solid var(--ink);display:grid;place-items:center}
+#menu{position:absolute;right:12px;top:calc(54px + env(safe-area-inset-top));background:#fff;border:3px solid var(--ink);border-radius:16px;z-index:3;overflow:hidden}
+#menu button{display:block;width:100%;text-align:start;padding:12px 16px;min-height:44px}
+#menu button:active{background:var(--lemon)}
+.cast{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;align-items:end;margin-top:4px}
+.cast button{display:flex;flex-direction:column;align-items:center;position:relative}
+.cast .sticker{width:min(76px,100%);transition:transform .18s}
+.cast b{font-size:16px;line-height:1.2;background:#fff;border:2.5px solid var(--ink);border-radius:99px;padding:2px 12px;margin-top:2px}
+.cast [aria-pressed=true] b{background:var(--lemon)}
+.cast [aria-pressed=true] .sticker{transform:translateY(-3px) scale(1.12) rotate(-4deg)}
+.think{position:absolute;top:-4px;left:0;background:#fff;border:2.5px solid var(--ink);border-radius:12px 12px 3px 12px;padding:0 7px;font-size:15px;line-height:20px;letter-spacing:1px;z-index:1}
+
+/* 대화 */
+#log{flex:1;overflow-y:auto;padding:12px 12px 16px;overscroll-behavior:contain}
+.day{text-align:center;margin:14px 0;font-size:15px}
+.msg{display:flex;gap:8px;margin-top:4px;align-items:flex-start}
+.msg.first{margin-top:14px}
+.face{width:44px;height:44px;flex:none;border-radius:15px;border:2.5px solid var(--ink);padding:3px;display:grid;place-items:center}
+.face svg{width:100%;height:100%;display:block}
+.gap{width:44px;flex:none}
+.col{max-width:80%}
+.nm{font-size:15px;margin:0 0 2px 4px}
+.ln{display:flex;align-items:flex-end;gap:6px}
+.bub{border:2.5px solid var(--ink);border-radius:18px;padding:8px 13px;white-space:pre-wrap;overflow-wrap:anywhere}
+.first .bub{border-top-left-radius:4px}
+.tm{font-size:12px;flex:none;color:#6a5890}
+.mine{justify-content:flex-end}
+.mine .ln{flex-direction:row-reverse}
+.mine .bub{background:var(--lemon)}
+.mine.first .bub{border-radius:18px 4px 18px 18px}
+.to{display:block;font-size:14px;line-height:1.3;color:#6a3d8f}
+.bub a{color:inherit;font-weight:600}
+.card{background:#ffffffb0;border-radius:10px;padding:8px 10px;margin:6px 0}
+.empty{text-align:center;padding:36px 20px}
+.empty .sticker{width:120px;margin:0 auto 12px}
+#fresh{position:absolute;left:50%;transform:translateX(-50%);bottom:12px;background:var(--pink);color:#fff;border:3px solid var(--ink);border-radius:99px;padding:8px 18px;font-size:17px;-webkit-text-stroke:3px var(--ink);paint-order:stroke fill}
+.wrap{flex:1;min-height:0;position:relative;display:flex;flex-direction:column}
+#net{background:var(--ink);color:#fff;text-align:center;font-size:14px;padding:6px}
+
+/* 입력 */
+.say{display:flex;gap:8px;align-items:flex-end;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--sky);border-top:3px solid var(--ink)}
+.say textarea{flex:1;resize:none;border:3px solid var(--ink);border-radius:22px;padding:9px 16px;font-size:16px;line-height:1.4;min-height:48px;max-height:140px;background:#fff}
+.say textarea::placeholder{color:#75689a}
+#send{width:52px;height:48px;border-radius:50%;flex:none;display:grid;place-items:center}
+#send svg{width:52px;height:48px}
+#send:disabled{opacity:.45}
+@keyframes hop{40%{transform:translateY(-14px) rotate(6deg) scale(1.1)}}
+.hop{animation:hop .4s}
+@media (max-height:520px){.cast .sticker{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<section id="gate" class="view gingham" hidden>
+  <form id="gateForm">
+    <div class="trio"><span class="sticker" data-c="뮤즈"></span><span class="sticker" data-c="토토"></span><span class="sticker" data-c="듀엣"></span></div>
+    <h1 class="jua">비서 단톡</h1>
+    <p>대장 입장권을 넣어 주세요.<br>이 기기에서는 한 번만 넣으면 돼요.</p>
+    <input id="ticket" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="입장권" placeholder="입장권 붙여넣기" required>
+    <button class="jua" id="enter">들어가기</button>
+    <p id="gateMsg" role="alert"></p>
+  </form>
+</section>
+
+<section id="room" class="view" hidden>
+  <header class="stage gingham">
+    <div class="top">
+      <h1 class="jua" style="color:#ffe352">비서 단톡</h1>
+      <button id="menuBtn" aria-label="메뉴" aria-expanded="false"><i><svg width="16" height="14" viewBox="0 0 16 14" aria-hidden="true"><path d="M2 2h12M2 7h12M2 12h12" stroke="#2f1b52" stroke-width="3" stroke-linecap="round"/></svg></i></button>
+    </div>
+    <div id="menu" hidden><button id="leave">이 기기에서 입장권 지우기</button></div>
+    <div class="cast" id="cast" role="group" aria-label="누구에게 말할까요"></div>
+  </header>
+  <div class="wrap">
+    <div id="net" role="status" hidden>연결이 끊겼어요. 다시 연결하는 중이에요.</div>
+    <div id="log" aria-live="polite"></div>
+    <button id="fresh" class="jua" hidden>새 글 보기</button>
+  </div>
+  <form class="say" id="say">
+    <textarea id="text" rows="1" maxlength="7900" aria-label="메시지"></textarea>
+    <button id="send" aria-label="보내기" disabled><svg viewBox="0 0 52 48"><path d="M26 44C8 32 3 24 3 15 3 8 8 4 14 4c5 0 9 3 12 7 3-4 7-7 12-7 6 0 11 4 11 11 0 9-5 17-23 29z" fill="#ff5fa8" stroke="#2f1b52" stroke-width="3" stroke-linejoin="round"/><path d="M26 32V17M19 23l7-7 7 7" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  </form>
+</section>
+
+<script src="config.js"></script>
+<script>
+{
+const {API,KEY}=window.CHAT,ME='대장';
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* 캐릭터 */
+const I='#2f1b52',eye=(x,y,r=5)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${I}"/><circle cx="${x+1.6}" cy="${y-1.8}" r="${r*.36}" fill="#fff"/>`,
+ blush=(x,y)=>`<ellipse cx="${x}" cy="${y}" rx="6" ry="4" fill="#ff8fb8"/>`,line=`stroke="${I}" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"`;
+const muse=`<g transform="rotate(-5 50 54)"><rect x="17" y="26" width="66" height="58" rx="20" fill="#f6d9a8" ${line}/><g fill="#d3a562"><circle cx="30" cy="38" r="2"/><circle cx="68" cy="35" r="2.2"/><circle cx="49" cy="33" r="1.7"/><circle cx="74" cy="50" r="1.7"/><circle cx="26" cy="72" r="2"/><circle cx="72" cy="75" r="2"/><circle cx="50" cy="77" r="1.6"/></g>${eye(39,54)}${eye(61,54)}${blush(29,63)}${blush(71,63)}<path d="M45 62q5 6 10 0" fill="none" ${line}/></g><path d="M66 27c-2-10 4-16 13-17 1 9-3 16-13 17z" fill="#8fd16a" ${line}/>`;
+const toto=`<path d="M50 14c9 0 11 11 19 19 10 9 18 17 18 30 0 17-16 24-37 24S13 80 13 63c0-13 8-21 18-30 8-8 10-19 19-19z" fill="#7be0c0" ${line}/><ellipse cx="33" cy="42" rx="5" ry="8" transform="rotate(38 33 42)" fill="#c9f8e7"/>${eye(38,59,6)}${eye(62,59,6)}${blush(26,68)}${blush(74,68)}<path d="M44 68q6 9 12 0z" fill="#ff5fa8" ${line}/><path d="M50 23 35 15v16zM50 23l15-8v16z" fill="#ffe352" ${line}/><circle cx="50" cy="23" r="4" fill="#ffe352" ${line}/>`;
+const duet=`<path d="M30 48C34 28 46 18 62 13c2 14 6 24 10 33" fill="none" ${line}/><path d="M62 13c8-7 17-7 24-2-6 8-15 9-24 2z" fill="#8fd16a" ${line}/><circle cx="29" cy="65" r="22" fill="#ff7d6b" ${line}/><circle cx="72" cy="64" r="20" fill="#ffa24d" ${line}/>${eye(22,63,4)}${eye(37,63,4)}${eye(66,62,4)}${eye(79,62,4)}<ellipse cx="29.500" cy="73" rx="4" ry="5" fill="${I}"/><path d="M68 71q4 5 8 0" fill="none" ${line}/>`;
+const art=s=>`<svg viewBox="0 0 100 96" aria-hidden="true">${s}</svg>`;
+const all=`<g transform="translate(-2 30) scale(.56)">${muse}</g><g transform="translate(46 30) scale(.56)">${duet}</g><g transform="translate(21 0) scale(.58)">${toto}</g>`;
+const CAST={전체:{a:all},뮤즈:{a:muse,c:'#ffe9c4'},토토:{a:toto,c:'#cdf7e8'},듀엣:{a:duet,c:'#ffd6cb'}},AIS=['뮤즈','토토','듀엣'];
+document.querySelectorAll('[data-c]').forEach(e=>e.innerHTML=art(CAST[e.dataset.c].a));
+
+let ticket='',to='전체',msgs=[],last=0,timer=0,busy=false,gen=0;
+try{ticket=localStorage.getItem('chat-ticket')||'';to=localStorage.getItem('chat-to')||'전체'}catch(e){}
+if(!CAST[to])to='전체';
+
+async function rpc(fn,body,t=ticket){
+  const r=await fetch(API+fn,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json','x-chat-token':t},body:JSON.stringify(body)});
+  if(r.ok)return r.json();
+  const m=(await r.json().catch(()=>({}))).message||'';
+  throw Object.assign(new Error(m),{status:r.status});
+}
+
+/* 글 꾸미기 */
+const inl=s=>esc(s).replace(/\[([^\]]+)\]\((https:\/\/[^\s)]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>').replace(/(^|[\s(])(https:\/\/[^\s<)]+)/g,'$1<a href="$2" target="_blank" rel="noopener">$2</a>').replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/`([^`]+)`/g,'$1');
+function md(t){
+  const ls=t.split('\n'),out=[],cells=l=>l.trim().replace(/^\||\|$/g,'').split('|').map(s=>s.trim());
+  for(let i=0;i<ls.length;i++){
+    if(/^\s*\|/.test(ls[i])&&/^\s*\|[\s:|-]+\|\s*$/.test(ls[i+1]||'')){
+      const h=cells(ls[i]);let r='';i+=2;
+      for(;i<ls.length&&/^\s*\|/.test(ls[i]);i++)r+=`<div class="card">${cells(ls[i]).map((c,k)=>`<div><b>${inl(h[k]||'')}</b> ${inl(c)}</div>`).join('')}</div>`;
+      i--;out.push(r);continue}
+    const h=ls[i].match(/^#{1,6}\s+(.*)/);
+    out.push((h?`<b>${inl(h[1])}</b>`:inl(ls[i].replace(/^(\s*)[-*]\s+/,'$1• ')))+'\n');
+  }
+  return out.join('').replace(/\n+(<div class="card">)/g,'$1').replace(/(<\/div><\/div>)\n+/g,'$1').replace(/\n+$/,'');
+}
+function split(b){const m=String(b).match(/^@(전체|뮤즈|토토|듀엣|대장)[\s,:]*/);return m?{to:m[1],text:b.slice(m[0].length)}:{to:null,text:String(b)}}
+
+function waiting(){
+  return AIS.filter(a=>{let q=0,s=0;for(const m of msgs){if(m.name===a)s=m.id;else if(m.to===a||(m.to==='전체'&&m.name===ME))q=m.id}return q>s});
+}
+function drawCast(){
+  const w=waiting();
+  $('cast').innerHTML=Object.keys(CAST).map(k=>`<button type="button" data-to="${k}" aria-pressed="${k===to}"${w.includes(k)?` aria-label="${k}, 답 기다리는 중"`:''}>${w.includes(k)?'<span class="think jua">…</span>':''}<span class="sticker">${art(CAST[k].a)}</span><b class="jua">${k}</b></button>`).join('');
+  $('text').placeholder=to==='전체'?'모두에게 말하기':to+'에게 말하기';
+}
+$('cast').onclick=e=>{const b=e.target.closest('[data-to]');if(!b)return;to=b.dataset.to;try{localStorage.setItem('chat-to',to)}catch(x){}drawCast();$('cast').querySelector(`[data-to="${to}"] svg`).classList.add('hop')};
+
+function draw(toEnd){
+  const L=$('log'),near=L.scrollHeight-L.scrollTop-L.clientHeight<90;
+  drawCast();
+  let day='',who='';
+  L.innerHTML=msgs.length?msgs.map(m=>{
+    const d=new Date(m.created_at),dd=d.toDateString();let h='';
+    if(dd!==day){h=`<div class="day jua">${esc(d.toLocaleDateString('ko-KR',{month:'long',day:'numeric',weekday:'long'}))}</div>`;day=dd;who=''}
+    const first=who!==m.name,mine=m.name===ME,c=CAST[m.name];who=m.name;
+    const tm=esc(d.toLocaleTimeString('ko-KR',{hour:'numeric',minute:'2-digit'}));
+    const bub=`<div class="ln"><div class="bub"${!mine&&c?` style="background:${c.c}"`:mine?'':' style="background:#fff"'}>${m.to?`<span class="to jua">${esc(m.to)}에게</span>`:''}${md(m.text)}</div><span class="tm">${tm}</span></div>`;
+    return h+(mine?`<div class="msg mine${first?' first':''}"><div class="col">${bub}</div></div>`
+      :`<div class="msg${first?' first':''}">${first?`<div class="face" style="background:${c?c.c:'#fff'}">${c?art(c.a):''}</div>`:'<div class="gap"></div>'}<div class="col">${first?`<div class="nm jua">${esc(m.name)}</div>`:''}${bub}</div></div>`);
+  }).join(''):`<div class="empty"><div class="sticker">${art(all)}</div>아직 조용해요. 첫마디를 건네 보세요.</div>`;
+  if(toEnd||near){L.scrollTop=L.scrollHeight;$('fresh').hidden=true}else $('fresh').hidden=false;
+}
+$('fresh').onclick=()=>{$('log').scrollTop=$('log').scrollHeight;$('fresh').hidden=true};
+$('log').onscroll=()=>{const L=$('log');if(L.scrollHeight-L.scrollTop-L.clientHeight<40)$('fresh').hidden=true};
+
+function add(rows,toEnd){
+  const n=rows.filter(r=>r.id>last);
+  if(!n.length)return false;
+  msgs.push(...n.map(r=>({...r,...split(r.body)})));last=msgs[msgs.length-1].id;draw(toEnd);return true;
+}
+async function poll(toEnd){
+  clearTimeout(timer);const g=gen;
+  if(!ticket)return;
+  try{const rows=await rpc('chat_read_h',{p_after:last});if(g!==gen)return;$('net').hidden=true;add(rows,toEnd)}
+  catch(e){if(g!==gen)return;if(e.message==='unauthorized'){out('입장권이 바뀌었어요. 새 입장권을 넣어 주세요.');return}$('net').hidden=false}
+  if(!document.hidden){clearTimeout(timer);timer=setTimeout(poll,5000)}
+}
+document.addEventListener('visibilitychange',()=>document.hidden?clearTimeout(timer):poll());
+
+const T=$('text'),fit=()=>{T.style.height='auto';T.style.height=Math.min(T.scrollHeight+6,140)+'px';$('send').disabled=busy||!T.value.trim()};
+T.oninput=fit;
+T.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&matchMedia('(pointer:fine)').matches){e.preventDefault();$('say').requestSubmit()}};
+$('say').onsubmit=async e=>{
+  e.preventDefault();const v=T.value.trim();if(!v||busy)return;
+  busy=true;fit();
+  try{await rpc('chat_post_h',{p_body:/^@(전체|뮤즈|토토|듀엣)/.test(v)?v:`@${to} ${v}`});T.value='';await poll(true)}
+  catch(x){
+    if(x.message==='unauthorized')out('입장권이 바뀌었어요. 새 입장권을 넣어 주세요.');
+    else{$('net').textContent=/too many/.test(x.message)?'10분 동안 너무 많이 보냈어요. 잠시 뒤에 다시 보내 주세요.':'보냈는지 확인하지 못했어요. 대화에 없으면 다시 보내 주세요.';$('net').hidden=false;setTimeout(()=>{$('net').hidden=true;$('net').textContent='연결이 끊겼어요. 다시 연결하는 중이에요.'},5000)}
+  }
+  busy=false;fit();
+};
+
+function show(room){$('gate').hidden=room;$('room').hidden=!room}
+function out(m=''){gen++;ticket='';msgs=[];last=0;clearTimeout(timer);try{localStorage.removeItem('chat-ticket')}catch(e){}$('log').innerHTML='';$('menu').hidden=true;$('gateMsg').textContent=m;show(false)}
+$('gateForm').onsubmit=async e=>{
+  e.preventDefault();const t=$('ticket').value.replace(/\s/g,'');if(!t)return;
+  $('enter').disabled=true;$('gateMsg').textContent='';
+  try{const rows=await rpc('chat_read_h',{p_after:0},t);ticket=t;try{localStorage.setItem('chat-ticket',t)}catch(x){}$('ticket').value='';enter(rows)}
+  catch(x){$('gateMsg').textContent=x.message==='unauthorized'?'맞지 않는 입장권이에요. 빠진 글자가 없는지 확인해 주세요.':'연결하지 못했어요. 인터넷을 확인하고 다시 눌러 주세요.'}
+  $('enter').disabled=false;
+};
+function enter(rows){show(true);if(!add(rows||[],true))draw(true);poll(true)}
+$('menuBtn').onclick=()=>{const m=$('menu');m.hidden=!m.hidden;$('menuBtn').setAttribute('aria-expanded',!m.hidden)};
+$('leave').onclick=()=>out('입장권을 지웠어요.');
+if(ticket)enter();else show(false);
+}
+</script>
+</body>
+</html>
